@@ -283,8 +283,7 @@ function pintar() {
   const hoy = ahora().dia;
   $("horario").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d===hoy?"hoy":""}"><td>${DIAS[idioma][d]}</td><td>${L.horario[d] === "?" ? t("Consultar","Consultar") : L.horario[d] ? L.horario[d].map(r => hh(r[0])+" – "+hh(r[1])).join(" · ") : t("Cerrado","Tancat")}</td></tr>`).join("");
   $("idioma").textContent = idioma === "es" ? "CAT" : "CAS";
-  $("reservar").href = L.pedidosReales ? wa(t("Hola, quería reservar mesa para ___ personas el día ___ a las ___.", "Hola, volia reservar taula per a ___ persones el dia ___ a les ___.")) : "tel:+34" + L.telefono.replace(/\s/g, "");
-  if (!L.pedidosReales) $("reservar").removeAttribute("target");
+  $("reservar").href = "https://wa.me/" + L.whatsapp + "?text=" + encodeURIComponent(t("Hola, quería reservar mesa para ___ personas el día ___ a las ___.", "Hola, volia reservar taula per a ___ persones el dia ___ a les ___."));
   $("error").textContent = "";
   pintarCarta(); pintarCesta(); estado();
 }
